@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
-import PremiumLanding from "@/components/premium/PremiumLanding";
+import JsuLanding from "@/components/jsu/JsuLanding";
+import SEO from "@/components/SEO";
+import { organizationLd } from "@/lib/schema";
 
 export default function Landing() {
-  const [content, setContent] = useState({});
-  useEffect(() => {
-    const controller = new AbortController();
-    api.get("/content", { signal: controller.signal }).then(({ data }) => {
-      if (data?.status === "success" && Array.isArray(data.data)) {
-        setContent(Object.fromEntries(data.data.map(item => [item.type, item.content])));
-      }
-    }).catch(() => { /* The complete editorial fallback remains available. */ });
-    return () => controller.abort();
-  }, []);
-  return <PremiumLanding c={content} />;
+  return (
+    <>
+      <SEO
+        title="Jakarta Soerja Utama | Your IoT & Digital Solutions Partner"
+        description="IoT Connectivity, Smart Devices, Fleet Intelligence, AI Automation and Digital Solutions to drive sustainable growth and lasting impact."
+        path="/"
+        jsonLd={organizationLd()}
+      />
+      <JsuLanding />
+    </>
+  );
 }
