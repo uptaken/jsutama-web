@@ -5,7 +5,6 @@ import {
 } from "./data";
 import { Btn } from "./shared";
 import { useJsu } from "./context";
-import { Logo } from "./SolutionModal";
 
 /* Shared heading: pill eyebrow + title + optional lead (about / solutions pages) */
 function Head({ eyebrow, title, text, center = false }) {
@@ -69,7 +68,7 @@ export function IndustriesSection() {
   return (
     <section className="jsu-x">
       <div className="jsu-shell">
-        <Head eyebrow="WHO WE SERVE" title="Industries we work with" text="The same connected stack, applied to the realities of each sector." />
+        <Head eyebrow="WHO WE SERVE" title="Industries we work with" text="One integrated team. One end-to-end solution. Applied to the realities of each sector." />
         <div className="jsu-x-industries">
           {INDUSTRIES.map(({ id, icon: Icon, title, text, solutions }, i) => (
             <Bezel key={id} style={{ "--i": i }}>
@@ -93,19 +92,13 @@ export function EcosystemSection() {
       <div className="jsu-shell">
         <Head eyebrow={ECOSYSTEM.eyebrow} title={ECOSYSTEM.title} />
         <div className="jsu-x-brands">
-          {ECOSYSTEM.items.map(({ name, logo, role, to }, i) => (
+          {ECOSYSTEM.items.map(({ name, image, alt, role, to }, i) => (
             <Link key={name} to={to} className="jsu-x-brand jsu-reveal" style={{ "--i": i }}>
-              <div><Logo src={logo} name={name} /></div>
+              <div><img src={image} alt={alt} loading="lazy" width="480" height="240" /></div>
               <b>{name}</b>
               <span>{role}</span>
               <ArrowRight size={16} />
             </Link>
-          ))}
-        </div>
-        <p className="jsu-x-collab-title jsu-reveal">In collaboration with</p>
-        <div className="jsu-x-collab jsu-reveal">
-          {ECOSYSTEM.collaborations.map(({ name, logo, role }) => (
-            <div key={name}><Logo src={logo} name={name} /><span>{role}</span></div>
           ))}
         </div>
       </div>
@@ -138,7 +131,7 @@ export function VisitSection() {
           <ul className="jsu-x-contact">
             <li><MapPin size={20} strokeWidth={1.5} /><span>{CONTACT.address.map((l) => <span key={l}>{l}<br /></span>)}</span></li>
             <li><Mail size={20} strokeWidth={1.5} /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li><Phone size={20} strokeWidth={1.5} /><a href={telLink(CONTACT.phone)}>{CONTACT.phone}</a></li>
+            {CONTACT.business.map((number) => <li key={number}><Phone size={20} strokeWidth={1.5} /><a href={telLink(number)}>{number}</a></li>)}
           </ul>
           <div className="jsu-x-dl-cta">
             <Btn variant="primary" onClick={() => openForm("consultation", { source: "About Us / Visit" })}>Schedule a Consultation</Btn>

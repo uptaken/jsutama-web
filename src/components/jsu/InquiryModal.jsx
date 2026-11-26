@@ -48,10 +48,13 @@ const FormBody = forwardRef(function FormBody({ type, preset, onClose }, ref) {
     }
     setBusy(true);
     try {
-      await api.post("/inquiry", { ...form, type, source: preset?.source || null });
+      const { data } = await api.post("/inquiry", { ...form, type, source: preset?.source || null }, { timeout: 20000 });
+      if (data?.status !== "success") {
+        throw new Error(data?.message || "Your request could not be submitted. Please try again or email info@jsutama.com.");
+      }
       setDone(true);
     } catch (e) {
-      setError(apiErrorMessage(e));
+      setError(e.response ? apiErrorMessage(e) : e.message || "Unable to send. Please try again or email info@jsutama.com.");
     }
     setBusy(false);
   };

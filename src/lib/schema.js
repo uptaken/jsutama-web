@@ -8,10 +8,10 @@ export const organizationLd = () => ({
   alternateName: "JSU",
   url: origin(),
   logo: `${origin()}/brand/jsu-logo.png`,
-  slogan: "Impacting Possibilities",
+  slogan: "Impact That Works, Not Just Products That Ship.",
   description: "IoT Connectivity, Smart Devices, Fleet Intelligence, AI Automation and Digital Solutions for connected businesses.",
   email: "info@jsutama.com",
-  telephone: "+6287892764553",
+  telephone: "+62818500737",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Soho Collins Boulevard",
@@ -20,9 +20,9 @@ export const organizationLd = () => ({
     addressCountry: "ID",
   },
   contactPoint: [
-    { "@type": "ContactPoint", telephone: "+6287892764553", email: "info@jsutama.com", contactType: "sales" },
-    { "@type": "ContactPoint", telephone: "+6289915000737", contactType: "customer support" },
-    { "@type": "ContactPoint", telephone: "+6287892764553", contactType: "customer support" },
+    { "@type": "ContactPoint", telephone: "+628179201233", email: "info@jsutama.com", contactType: "sales" },
+    { "@type": "ContactPoint", telephone: "+62818500737", email: "info@jsutama.com", contactType: "sales" },
+    { "@type": "ContactPoint", telephone: "+628991500737", contactType: "customer support" },
   ],
 });
 
