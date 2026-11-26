@@ -1,4 +1,4 @@
-import { AboutStrip, ClientsSection, HeroSection, LatestPosts, SolutionsSection, TrustBar } from "./sections";
+import { AboutStrip, HeroSection, LatestPosts, SolutionsSection, TrustBar } from "./sections";
 
 export default function JsuLanding() {
   return (
@@ -8,7 +8,6 @@ export default function JsuLanding() {
       <SolutionsSection home />
       <AboutStrip />
       <LatestPosts />
-      <ClientsSection />
     </>
   );
 }

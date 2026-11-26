@@ -1,7 +1,8 @@
+import IotExperience from "./IotExperience";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ChevronDown, FileCheck2 } from "lucide-react";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import {
-  DELIVERY_STEPS, DEVICE_GROUP_PHOTO, FEATURE_NOTES, IOT, IOT_PRODUCTS, ISO, SOLUTION_ORDER, SOLUTION_PAGES, SOLUTION_PHOTOS, faqFor,
+  DELIVERY_STEPS, DEVICE_GROUP_PHOTO, FEATURE_NOTES, SOLUTION_ORDER, SOLUTION_PAGES, SOLUTION_PHOTOS, faqFor,
 } from "./data";
 import { Btn } from "./shared";
 import { useJsu } from "./context";
@@ -31,70 +32,14 @@ function Chips({ items }) {
   return <ul className="jsu-sp-chips">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
 }
 
-/* IoT Connectivity: two products, each with its own full section */
-function IotProducts({ onConsult }) {
-  return (
-    <>
-      <section className="jsu-sp-section" id="certifications">
-        <div className="jsu-shell">
-          <div className="jsu-sp-head">
-            <p className="jsu-eyebrow">TRUSTED STANDARDS</p>
-            <h2>{IOT.isoTitle}</h2>
-            <p>{IOT.isoText}</p>
-          </div>
-          <ul className="jsu-sp-iso">
-            {ISO.map(([code, name]) => <li key={code}><FileCheck2 size={22} strokeWidth={1.5} /><b>{code}</b><span>{name}</span></li>)}
-          </ul>
-        </div>
-      </section>
-
-      {["edt", "nlink"].map((key, index) => {
-        const p = IOT_PRODUCTS[key];
-        return (
-          <section className={`jsu-sp-section jsu-sp-product tone-${p.tone} ${index % 2 ? "is-alt" : ""}`} id={key} key={key}>
-            <div className="jsu-shell jsu-sp-product-grid">
-              <div className="jsu-sp-product-copy">
-                <Logo className="jsu-sp-product-logo" src={p.logo} name={p.name} />
-                <span className="jsu-badge">{p.badge}</span>
-                <h2>{p.kind}</h2>
-                <p className="jsu-sp-tagline">{p.tagline}</p>
-                <p>{p.headline}</p>
-                <ul className="jsu-sp-ticks">
-                  {p.features.map((f) => <li key={f}><Check size={14} strokeWidth={3} /><span><b>{f}</b>{FEATURE_NOTES[f] && <small>{FEATURE_NOTES[f]}</small>}</span></li>)}
-                </ul>
-                <p className="jsu-sp-ideal"><b>Ideal for</b> {p.ideal}</p>
-                <Btn variant="primary" onClick={() => onConsult(`IoT Connectivity / ${p.name}`, p.topic)}>Schedule Consultation</Btn>
-              </div>
-              <div className="jsu-sp-product-visual">
-                <Hub hub={p.hub} tone={p.tone} />
-                <div className="jsu-sp-product-photos">{(SOLUTION_PHOTOS[p.id] || []).map((pid) => <Photo key={pid} id={pid} />)}</div>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      <section className="jsu-sp-section jsu-sp-soft">
-        <div className="jsu-shell jsu-sp-collab">
-          <h2>{IOT.collabTitle}</h2>
-          <ul className="jsu-sp-ticks jsu-sp-ticks-cols">
-            {IOT.collab.map((c) => <li key={c}><Check size={14} strokeWidth={3} /><span><b>{c}</b></span></li>)}
-          </ul>
-        </div>
-      </section>
-    </>
-  );
-}
-
 export default function SolutionPage({ id }) {
   const { openForm } = useJsu();
   const page = SOLUTION_PAGES[id];
   const Icon = page.icon;
   const consult = (source = page.title, topic = page.topic) => openForm("consultation", { topics: [topic], source: `${source} (page)` });
-  const isIot = id === "iot";
+  if (id === "iot") return <div className="jsu-iot-page"><div className="jsu-shell"><nav className="jsu-sp-crumbs" aria-label="Breadcrumb"><Link to="/solutions">Solutions</Link><span aria-hidden="true">/</span><span>IoT Connectivity</span></nav><h1>IoT Connectivity</h1></div><IotExperience fullPage onConsult={() => consult()} /></div>;
   const nav = [
-    isIot ? ["Standards", "certifications"] : page.groups ? ["Devices", "capabilities"] : ["Capabilities", "capabilities"],
-    ...(isIot ? [["ED&T Connect", "edt"], ["N-Link", "nlink"]] : []),
+    page.groups ? ["Devices", "capabilities"] : ["Capabilities", "capabilities"],
     ...(page.collab ? [["Partners", "collaboration"]] : []),
     ["Ideal for", "ideal"], ["How we deliver", "process"], ["FAQ", "faq"],
   ];
@@ -132,7 +77,7 @@ export default function SolutionPage({ id }) {
       </nav>
 
       {/* ─── In the field: real product / scene photos ─── */}
-      {!isIot && (
+      {(
         <section className="jsu-sp-photos-section" aria-label={`${page.title} in practice`}>
           <div className="jsu-shell jsu-sp-photos">
             {(SOLUTION_PHOTOS[id] || []).map((pid, i) => <Photo key={pid} id={pid} className={i === 0 ? "is-lead" : ""} />)}
@@ -161,7 +106,7 @@ export default function SolutionPage({ id }) {
       )}
 
       {/* ─── Main body ─── */}
-      {isIot ? <IotProducts onConsult={consult} /> : (
+      {(
         <section className="jsu-sp-section" id="capabilities">
           <div className="jsu-shell">
             {page.groups ? (

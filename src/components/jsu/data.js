@@ -2,20 +2,21 @@ import {
   Radio, Truck, BrainCircuit, Smartphone, Store, Landmark, Volume2, Receipt, QrCode, CreditCard,
   Video, Factory, Gauge, Pickaxe, PlugZap, MapPin, Route, UserRound, Camera, BarChart3, Fuel,
   FileText, FileCheck, Database, Mail, Workflow, ShieldCheck, Handshake, Cpu, Users, Target,
-  Building2, ChartNoAxesCombined, Globe, Boxes, Headset, Cable, Layers, Clock3, Link2,
+  Building2, ChartNoAxesCombined, Globe, Boxes, Headset, Cable, Layers, Search, Clock3, Link2,
 } from "lucide-react";
 
-// WhatsApp deep link from a display number such as "+62 878-9276-4553"
+// WhatsApp deep link from a display number such as "+62 818-500-737"
 export const waLink = (number) => `https://wa.me/${number.replace(/\D/g, "")}`;
 export const telLink = (number) => `tel:+${number.replace(/\D/g, "")}`;
 
 export const CONTACT = {
   email: "info@jsutama.com",
-  // main number: also the WhatsApp line for business enquiries
-  phone: "+62 878-9276-4553",
+  // WhatsApp line for business enquiries
+  phone: "+62 818-500-737",
+  business: ["+62 817-9201-233", "+62 818-500-737"],
   address: ["PT Jakarta Soerja Utama", "Soho Collins Boulevard", "Tangerang, Banten, Indonesia"],
-  // customer support lines (the main number is one of them)
-  support: ["+62 899-1500-737", "+62 878-9276-4553"],
+  // Dedicated customer support line
+  support: ["+62 899-1500-737"],
 };
 
 /* ───────── Header / hero ───────── */
@@ -26,8 +27,8 @@ export const HERO = {
 };
 
 export const TRUST = [
-  { icon: Layers, value: "100K+", label: "Connected Assets" },
-  { icon: ShieldCheck, value: "99.9%", label: "Platform Availability" },
+  { icon: Search, value: "Research & Evaluation", label: "" },
+  { icon: Cable, value: "System Integration", label: "" },
   { icon: Headset, value: "Managed Services", label: "Proactive monitoring, support & maintenance." },
   { icon: Building2, value: "End-to-End", label: "Solutions" },
 ];
@@ -47,12 +48,12 @@ export const ABOUT_INTRO = {
 };
 
 export const WHO_WE_ARE = [
-  { icon: Building2, title: "Who We Are", text: "We are a technology and solutions partner committed to helping organizations transform and grow in the digital era through innovative and reliable solutions." },
-  { icon: Users, title: "How We Work", text: "We collaborate with leading global manufacturers and technology principals who are experts in their fields. We are not just connecting you — we deliver end-to-end solutions tailored to each client's needs, with JSU acting as a System Integrator and dedicated 1st level support to ensure optimal performance and customer satisfaction." },
-  { icon: Cpu, title: "Digital Solutions", text: "We support our clients through IoT Connectivity, Fleet Intelligence, AI Automation, Custom Software Development, and more." },
-  { icon: Target, title: "Consulting Solutions", text: "We deliver talent development solutions and business development solutions that drive real implementation and lasting transformation." },
-  { icon: Cable, title: "Embedded Solutions", text: "We provide embedded technology solutions and device integration that empower your operations with intelligent and reliable performance." },
-  { icon: Handshake, title: "Our Commitment", text: "By combining technology, business insight, and practical execution, JSU serves as a trusted partner for organizations seeking measurable results and long-term success." },
+  { icon: Building2, title: "Who We Are", text: "We are a Technology Principal committed to helping organizations transform and grow in the digital era through IoT Connectivity, Fleet Intelligence, AI Solutions & Smart Devices that deliver real impact, not just products." },
+  { icon: Users, title: "How We Work", text: "We are a Technology Principal & System Integrator with End-to-End Support. We don’t just connect you, we own the solution. From design, integration, deployment, to after-sales support, everything is handled by our in-house team and tailored to each client’s needs, to ensure optimal performance and measurable impact. We stay until it works." },
+  { icon: Cpu, title: "Digital Solutions", text: "We deliver IoT Connectivity, Fleet Intelligence, Fleet Management, AI Solutions, and Custom Software Development that work in real operations, not just on paper." },
+  { icon: Target, title: "Consulting Solutions", text: "We deliver business and technology consulting that turns operational problems into working solutions. From needs assessment to implementation roadmap, we ensure real execution and lasting transformation." },
+  { icon: Cable, title: "Embedded Solutions", text: "We design and integrate embedded technology and IoT hardware that power your operations with intelligent and reliable performance, backed by our End-to-End Support." },
+  { icon: Handshake, title: "Our Commitment", text: "By combining technology, business insight, and practical execution, JSU stands as a Technology Principal for organizations seeking measurable results and long-term success." },
 ];
 
 export const PHILOSOPHY = {
@@ -113,10 +114,10 @@ export const APPROACH = {
 
 /* ───────── Solutions ───────── */
 export const SOLUTIONS = [
-  { id: "iot", icon: Radio, title: "IoT Connectivity", text: "Reliable connectivity for mission-critical operations.", cta: "Explore Connectivity", topic: "IoT Connectivity" },
-  { id: "fleet", icon: Truck, title: "Fleet Intelligence", text: "Real-time visibility and control for your fleet operations.", cta: "Explore Fleet Solutions", topic: "Fleet Intelligence & Telematics" },
-  { id: "ai", icon: BrainCircuit, title: "AI & Automation", text: "Intelligent automation to drive efficiency and better decisions.", cta: "Explore AI Solutions", topic: "AI Automation" },
-  { id: "devices", icon: Smartphone, title: "Smart Devices", text: "Connected devices and hardware to power smarter business operations.", cta: "Explore Smart Devices", topic: "Smart Devices - IoT/Telematics" },
+  { id: "iot", icon: Radio, title: "IoT Connectivity", text: "Reliable connectivity for mission-critical operations.", cta: "Explore More", topic: "IoT Connectivity" },
+  { id: "fleet", icon: Truck, title: "Fleet Intelligence", text: "Real-time visibility and control for your fleet operations.", cta: "Explore More", topic: "Fleet Intelligence & Telematics" },
+  { id: "ai", icon: BrainCircuit, title: "AI & Automation", text: "Intelligent automation to drive efficiency and better decisions.", cta: "Explore More", topic: "AI Automation" },
+  { id: "devices", icon: Smartphone, title: "Smart Devices", text: "Connected devices and hardware to power smarter business operations.", cta: "Explore More", topic: "Smart Devices - IoT/Telematics" },
 ];
 
 export const ISO = [
@@ -129,7 +130,7 @@ export const ISO = [
 
 export const IOT = {
   title: "IoT Connectivity",
-  subtitle: "One ecosystem. Two specialized connectivity solutions.",
+  subtitle: "One integrated connectivity solution for payments and business operations.",
   isoTitle: "International Standards & Certifications",
   isoText: "Our commitment to quality, security, sustainability and operational resilience.",
   collabTitle: "Technology Solution by JSU, in Collaboration with NOVA",
@@ -432,10 +433,10 @@ export const SOLUTION_PAGES = {
   iot: {
     id: "iot", icon: Radio, theme: "ocean", title: "IoT Connectivity",
     eyebrow: "IoT CONNECTIVITY",
-    tagline: "One ecosystem. Two specialized connectivity solutions.",
+    tagline: "One integrated connectivity solution for payments and business operations.",
     headline: "Reliable connectivity for the devices that run payments, fleets and mission-critical operations.",
     topic: "IoT Connectivity",
-    hub: IOT_PRODUCTS.edt.hub, hubTone: "blue",
+    hub: { center: "IoT Connectivity", nodes: [...IOT_PRODUCTS.edt.hub.nodes, ...IOT_PRODUCTS.nlink.hub.nodes] }, hubTone: "blue",
     products: ["edt", "nlink"],
     ideal: ["Banks & fintech", "Payment providers", "Merchants & retail", "Fleet operators", "Logistics", "Industrial enterprises", "Utilities & infrastructure", "Government projects"],
   },
@@ -506,11 +507,11 @@ export const COMPANY_PROFILE = {
   title: "PT Jakarta Soerja Utama at a glance",
   rows: [
     ["Company", "PT Jakarta Soerja Utama (JSU)"],
-    ["Promise", "Impacting Possibilities"],
+    ["Promise", "Impact That Works, Not Just Products That Ship."],
     ["Focus", "IoT Connectivity · Fleet Intelligence · AI & Automation · Smart Devices · Digital & Consulting Solutions"],
-    ["Role", "System Integrator with dedicated 1st level support"],
+    ["Role", "Technology Principal & System Integrator with End-to-End Support"],
     ["Head office", "Soho Collins Boulevard, Tangerang, Banten, Indonesia"],
-    ["Contact", "info@jsutama.com · +62 878-9276-4553"],
+    ["Contact", `info@jsutama.com · ${CONTACT.phone} (Business) · ${CONTACT.support[0]} (Support)`],
   ],
 };
 
@@ -519,9 +520,9 @@ export const PARTNER_MODEL = {
   title: "Experts behind every solution, one partner in front",
   text: "We collaborate with leading global manufacturers and technology principals who are experts in their fields, then take responsibility for making the solution work for you.",
   nodes: [
-    { icon: Factory, title: "Manufacturers & technology principals", text: "Leading global experts in their fields." },
-    { icon: Handshake, title: "JSU", text: "System Integrator and dedicated 1st level support, tailoring each solution end to end.", main: true },
-    { icon: Building2, title: "Your organization", text: "Optimal performance and customer satisfaction." },
+    { icon: Factory, title: "Manufacturers & technology principals", text: "Global experts behind the core technology." },
+    { icon: Handshake, title: "JSU", text: "JSU stands as the Principal accountable. We orchestrate our technology partners into one integrated team to deliver end-to-end solutions for you.", main: true },
+    { icon: Building2, title: "Your organization", text: "Measurable results from one integrated, end-to-end solution." },
   ],
   points: [
     "Not just connecting you: end-to-end solutions tailored to each client's needs",
@@ -531,9 +532,9 @@ export const PARTNER_MODEL = {
 };
 
 export const INDUSTRIES = [
-  { id: "finance", icon: Landmark, title: "Banking, Finance & Insurance", text: "Payment connectivity and document automation for regulated, high-volume operations.", solutions: ["iot", "ai", "devices"] },
-  { id: "retail", icon: Store, title: "Retail & Payments", text: "Connected EDC, soundbox and smart POS devices that keep transactions flowing.", solutions: ["iot", "devices"] },
-  { id: "logistics", icon: Truck, title: "Logistics & Transportation", text: "Real-time fleet visibility, route control and safer driving across vehicles.", solutions: ["iot", "fleet", "ai", "devices"] },
+  { id: "finance", icon: Landmark, title: "Banking, Finance & Insurance", text: "Secure payment connectivity and document automation for regulated, high-volume operations.", solutions: ["iot", "ai", "devices"] },
+  { id: "retail", icon: Store, title: "Retail & Payments", text: "Connected payment devices including EDC, smart POS and more, that keep every transaction flowing, end-to-end.", solutions: ["iot", "devices"] },
+  { id: "logistics", icon: Truck, title: "Logistics & Transportation", text: "Real-time tracking, driver behavior, maintenance, reporting and video telematics, plus custom features for complete control of your fleet, end-to-end.", solutions: ["iot", "fleet", "ai", "devices"] },
   { id: "mining", icon: Pickaxe, title: "Mining & Construction", text: "Connectivity and telematics for heavy equipment and remote operations.", solutions: ["iot", "fleet", "devices"] },
   { id: "industry", icon: Factory, title: "Manufacturing & Industrial", text: "Industrial IoT, sensors and automation that turn operating data into action.", solutions: ["iot", "ai", "devices"] },
   { id: "energy", icon: PlugZap, title: "Energy & Infrastructure", text: "Monitoring for utilities, SPKLU and charging infrastructure.", solutions: ["iot", "fleet", "devices"] },
@@ -542,17 +543,11 @@ export const INDUSTRIES = [
 
 export const ECOSYSTEM = {
   eyebrow: "OUR ECOSYSTEM",
-  title: "Platforms and partners behind our solutions",
+  title: "Platforms powering our end-to-end solutions",
   items: [
-    { name: "ED&T Connect", logo: "/brand/edt-connect.png", role: "Point-of-Sale Connectivity", to: "/solutions/iot" },
-    { name: "N-Link", logo: "/brand/nlink.png", role: "Point-of-Operation Connectivity", to: "/solutions/iot" },
-    { name: "Fleet BI", logo: "/brand/fleet-bi.png", role: "Fleet Intelligence", to: "/solutions/fleet" },
-    { name: "MinteLix", logo: "/brand/mintelix.png", role: "AI & Automation · Custom Software", to: "/solutions/ai" },
-  ],
-  collaborations: [
-    { name: "NOVA", logo: "/brand/partners/nova.png", role: "Connectivity collaboration" },
-    { name: "Multi Entity", logo: "/brand/partners/multi-entity.png", role: "Fleet collaboration" },
-    { name: "GAS", logo: "/brand/partners/gas.png", role: "Fleet collaboration" },
+    { name: "IoT Connectivity", image: "/brand/visuals/m2m-sim-router.jpg", alt: "M2M SIM cards and router for connected IoT devices", role: "Point-of-Operation Connectivity", to: "/solutions/iot" },
+    { name: "Fleet Intelligence", image: "/brand/visuals/fleet-product.jpg", alt: "Fleet dashboard, GPS tracker and AI dashcam for vehicle telematics", role: "Telematics Solution", to: "/solutions/fleet" },
+    { name: "AI Automation", image: "/brand/visuals/ai-automation.svg", alt: "Documents and data connected through AI to automated workflows", role: "AI & Automation · Custom Software", to: "/solutions/ai" },
   ],
 };
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight, ArrowUpRight, Briefcase, Headset, Instagram, Linkedin, Mail, MapPin, MessageCircle,
-  Menu, Phone, X, Youtube,
+  Menu, Phone, X,
 } from "lucide-react";
 import { CONTACT, PHOTOS, SOLUTIONS, telLink, waLink } from "./data";
 import { Brand, Btn } from "./shared";
@@ -22,17 +22,16 @@ const NAV = [
 /**
  * Header, footer, the "Let's talk" band and the pop-ups shared by every page.
  */
-export default function JsuLayout({ c = {}, children }) {
+export default function JsuLayout({ children }) {
   const [menu, setMenu] = useState(false);
   const [solution, setSolution] = useState(null);
   const [form, setForm] = useState(null); // { type, preset }
   const { pathname, hash } = useLocation();
   const lastPath = useRef(null);
 
-  const email = c.contact?.email || CONTACT.email;
+  const email = CONTACT.email;
   // the phone numbers live in data.js (CONTACT); an old value saved in the CMS must not override them
-  const phone = CONTACT.phone;
-  const socials = c.socials || {};
+  const socials = { linkedin: "https://linkedin.com/company/jsutama", instagram: "https://www.instagram.com/jsu.impact" };
 
   const openForm = (type, preset = {}) => { setSolution(null); setMenu(false); setForm({ type, preset }); };
   const openSolution = (id) => { setMenu(false); setSolution(id); };
@@ -130,7 +129,7 @@ export default function JsuLayout({ c = {}, children }) {
             <h2>Let’s Keep <em>Impacting Possibilities.</em></h2>
             <p>Connect with JSU and start your transformation journey today.</p>
           </div>
-          <Btn variant="green" onClick={() => openForm("consultation", { source: "Contact" })}>Let’s Talk</Btn>
+          <div className="jsu-contact-actions"><Btn variant="green" onClick={() => openForm("consultation", { source: "Contact" })}>Let’s Talk</Btn><div>{CONTACT.business.map((number) => <a key={number} href={telLink(number)}>{number}</a>)}</div></div>
         </div>
       </section>
 
@@ -142,7 +141,7 @@ export default function JsuLayout({ c = {}, children }) {
               <Link to="/" aria-label="JSU home"><Brand white /></Link>
               <p>Connecting Technology, Future, and Expertise to create meaningful impact.</p>
               <div className="jsu-social">
-                {[["LinkedIn", Linkedin, socials.linkedin], ["YouTube", Youtube, socials.youtube], ["Instagram", Instagram, socials.instagram]].map(([name, Icon, url]) => (
+                {[["LinkedIn", Linkedin, socials.linkedin], ["Instagram", Instagram, socials.instagram]].map(([name, Icon, url]) => (
                   <a key={name} href={url || "#"} aria-label={name} {...(url ? { target: "_blank", rel: "noopener noreferrer" } : { "aria-disabled": true, onClick: (e) => e.preventDefault() })}><Icon size={17} /></a>
                 ))}
               </div>
@@ -167,13 +166,13 @@ export default function JsuLayout({ c = {}, children }) {
               <ul className="jsu-footer-contact">
                 <li><MapPin size={17} /><span>{CONTACT.address.map((l) => <span key={l}>{l}<br /></span>)}</span></li>
                 <li><Mail size={17} /><a href={`mailto:${email}`}>{email}</a></li>
-                <li><Phone size={17} /><a href={telLink(phone)}>{phone}</a></li>
+                {CONTACT.business.map((number) => <li key={number}><Phone size={17} /><a href={telLink(number)}>{number}</a></li>)}
               </ul>
             </div>
             <div>
               <h4>Quick Links</h4>
               <ul className="jsu-quick">
-                <li><a href={waLink(CONTACT.phone)} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} />Business enquiries<ArrowRight size={15} /></a></li>
+                <li className="jsu-quick-support"><span><MessageCircle size={17} />Business enquiries</span><div>{CONTACT.business.map((number) => <a key={number} href={waLink(number)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp business enquiries ${number}`}>{number}<ArrowRight size={15} /></a>)}</div></li>
                 <li className="jsu-quick-support">
                   <span><Headset size={17} />Customer support</span>
                   <div>{CONTACT.support.map((n) => <a key={n} href={waLink(n)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp customer support ${n}`}>{n}<ArrowRight size={14} /></a>)}</div>

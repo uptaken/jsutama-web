@@ -1,9 +1,10 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useState } from "react";
 import { Link } from "react-router-dom";
+import IotExperience from "./IotExperience";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, ArrowRight, Check, FileCheck2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import {
-  AI, DEVICES, DEVICE_GROUP_PHOTO, FLEET, IOT, IOT_PRODUCTS, ISO, PHOTOS, SOLUTION_PHOTOS,
+  AI, DEVICES, DEVICE_GROUP_PHOTO, FLEET, PHOTOS, SOLUTION_PHOTOS,
 } from "./data";
 
 /* An <img> that degrades to a text wordmark when the logo file is not uploaded yet. */
@@ -149,51 +150,6 @@ function Detail({ product, badge, tone, cta, onConsult, photos }) {
   );
 }
 
-function IotMain({ onOpen }) {
-  return (
-    <div className="jsu-iot jsu-m-stack">
-      <header className="jsu-modal-head">
-        <span className="jsu-pill">IOT CONNECTIVITY</span>
-        <h2>{IOT.title}</h2>
-        <p>{IOT.subtitle}</p>
-      </header>
-
-      <div className="jsu-product-grid">
-        {Object.values(IOT_PRODUCTS).map((p) => (
-          <article key={p.id} className={`jsu-product tone-${p.tone}`}>
-            <button type="button" className="jsu-product-logo" onClick={() => onOpen(p.id)} aria-label={`Open ${p.name}`}>
-              <Logo src={p.logo} name={p.name} />
-            </button>
-            <div className="jsu-product-body">
-              <span className="jsu-badge">{p.badge}</span>
-              <h3>{p.kind}</h3>
-              <p>{p.blurb}</p>
-            </div>
-            <button type="button" className="jsu-product-cta" onClick={() => onOpen(p.id)}>{p.cta} <ArrowRight size={15} /></button>
-          </article>
-        ))}
-      </div>
-
-      <section className="jsu-iot-collab" aria-label={IOT.collabTitle}>
-        <div className="jsu-iot-collab-logo"><Logo src="/brand/partners/nova.png" name="NOVA" /></div>
-        <div>
-          <h3>{IOT.collabTitle}</h3>
-          <ul>{IOT.collab.map((c) => <li key={c}><Check size={13} strokeWidth={3} />{c}</li>)}</ul>
-        </div>
-      </section>
-
-      <section className="jsu-iso-bar" aria-label={IOT.isoTitle}>
-        <div className="jsu-iso-title">
-          <FileCheck2 size={16} strokeWidth={1.7} />
-          <b>{IOT.isoTitle}</b>
-          <span>{IOT.isoText}</span>
-        </div>
-        <ul>{ISO.map(([code, name]) => <li key={code}><b>{code}</b><span>{name}</span></li>)}</ul>
-      </section>
-    </div>
-  );
-}
-
 function DevicesDetail({ onConsult }) {
   return (
     <div className="jsu-devices jsu-m-stack">
@@ -241,47 +197,39 @@ const TITLES = { iot: "IoT Connectivity", fleet: "Fleet Intelligence", ai: "AI &
 
 /**
  * `solution` is one of iot | fleet | ai | devices (or null when closed).
- * IoT Connectivity has a second level: the ED&T Connect and N-Link product pages.
+ * IoT Connectivity combines overview, field results and integration architecture.
  */
 // Dialog.Portal keeps its children mounted for the exit animation by attaching a ref to each of them,
 // so this wrapper must forward that ref to the real Dialog.Content.
 const SolutionBody = forwardRef(function SolutionBody({ solution, onClose, onConsult }, forwardedRef) {
-  const [view, setView] = useState("main");
-  const [dir, setDir] = useState(null); // null until the user navigates, so the first view only gets the pop-up animation
-  const ref = useRef(null);
-  const goTo = (next) => { setDir(next === "main" ? "back" : "fwd"); setView(next); };
-  // each page of the modal starts at the top
-  useEffect(() => { ref.current?.scrollTo({ top: 0 }); }, [view]);
-  const product = solution === "iot" && view !== "main" ? IOT_PRODUCTS[view] : null;
   const consult = (topic, source) => onConsult({ topics: topic ? [topic] : [], source });
 
   let body = null;
-  if (solution === "iot" && !product) body = <IotMain onOpen={goTo} />;
-  else if (product) body = <Detail photos={SOLUTION_PHOTOS[product.id]} product={product} badge={[product.kind]} tone={product.tone} onConsult={() => consult(product.topic, `IoT Connectivity / ${product.name}`)} />;
+  if (solution === "iot") body = <IotExperience onConsult={() => consult("IoT Connectivity", "IoT Connectivity")} />;
   else if (solution === "fleet") body = <Detail photos={SOLUTION_PHOTOS.fleet} product={FLEET} badge={[FLEET.badge]} tone={FLEET.tone} onConsult={() => consult(FLEET.topic, "Fleet Intelligence")} cta="Schedule a Consultation" />;
   else if (solution === "ai") body = <Detail photos={SOLUTION_PHOTOS.ai} product={AI} badge={AI.badges} tone={AI.tone} onConsult={() => consult(AI.topic, "AI & Automation")} cta={AI.ctaLabel} />;
   else if (solution === "devices") body = <DevicesDetail onConsult={() => consult(DEVICES.topic, "Smart Devices")} />;
 
   return (
-    <Dialog.Content ref={(node) => { ref.current = node; if (typeof forwardedRef === "function") forwardedRef(node); else if (forwardedRef) forwardedRef.current = node; }} className={`jsu-site jsu-modal jsu-solution-modal tone-${product ? product.tone : "blue"}`} aria-describedby={undefined}>
+    <Dialog.Content ref={forwardedRef} className="jsu-site jsu-modal jsu-solution-modal tone-blue" aria-describedby={undefined}>
       <div className="jsu-modal-bar">
-        <button type="button" className="jsu-back" onClick={() => (product ? goTo("main") : onClose())}>
-          <ArrowLeft size={16} /> {product ? "Back to IoT Connectivity" : "Back to Our Solutions"}
+        <button type="button" className="jsu-back" onClick={onClose}>
+          <ArrowLeft size={16} /> Back to Our Solutions
         </button>
         <div className="jsu-modal-bar-right">
           <Link className="jsu-fullpage" to={`/solutions/${solution}`} onClick={onClose}>View full page <ArrowRight size={14} /></Link>
           <Dialog.Close className="jsu-modal-close-inline" aria-label="Close"><X size={18} /></Dialog.Close>
         </div>
       </div>
-      <Dialog.Title className="jsu-sr">{product ? product.name : TITLES[solution] || "Solution"}</Dialog.Title>
-      <div className="jsu-modal-body" key={view} data-dir={dir || undefined}>{body}</div>
+      <Dialog.Title className="jsu-sr">{TITLES[solution] || "Solution"}</Dialog.Title>
+      <div className="jsu-modal-body">{body}</div>
     </Dialog.Content>
   );
 });
 
 /**
  * `solution` is one of iot | fleet | ai | devices (or null when closed).
- * IoT Connectivity has a second level: the ED&T Connect and N-Link product pages.
+ * IoT Connectivity combines overview, field results and integration architecture.
  * The body is mounted only while open, so it always starts on the first page.
  */
 export default function SolutionModal({ solution, onClose, onConsult }) {
