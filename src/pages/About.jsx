@@ -13,14 +13,14 @@ export default function About() {
         jsonLd={[organizationLd(), breadcrumbLd([["Home", "/"], ["About Us", "/about"]])]}
       />
       <AboutIntro />
-      <CompanyProfile />
-      <PartnershipModel />
       <PhilosophySection />
       <DnaSection />
-      <IndustriesSection />
-      <ChallengeSection />
-      <EcosystemSection />
+      <CompanyProfile />
       <StandardsSection />
+      <ChallengeSection />
+      <PartnershipModel />
+      <IndustriesSection />
+      <EcosystemSection />
       <ApproachSection />
       <VisitSection />
     </>

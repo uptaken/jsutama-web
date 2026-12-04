@@ -214,8 +214,8 @@ export const IOT_PRODUCTS = {
 
 export const FLEET = {
   tone: "blue",
-  name: "Fleet BI",
-  logo: "/brand/fleet-bi.png",
+  name: "Fleet Intelligence",
+  icon: Truck,
   badge: "Fleet Intelligence",
   tagline: "Connected Fleet. Smarter Operations.",
   headline: "Real-time visibility, intelligent monitoring and actionable insights for safer, more efficient fleet operations.",
@@ -233,8 +233,8 @@ export const FLEET = {
   idealIcon: Users,
   topic: "Fleet Intelligence & Telematics",
   hub: {
-    center: "Fleet BI",
-    logo: "/brand/fleet-bi.png",
+    center: "Fleet Intelligence",
+    icon: Truck,
     nodes: [
       { icon: MapPin, label: "Fleet Tracking", sub: "Real-time location and fleet visibility" },
       { icon: Route, label: "Route Management", sub: "Geofencing and route optimization" },
@@ -245,19 +245,13 @@ export const FLEET = {
       { icon: Fuel, label: "Fuel Monitoring", sub: "Fuel usage and theft detection" },
     ],
   },
-  collabTitle: "A Strategic Collaboration with",
-  // logos live in /public/brand/partners; a text chip is shown until the file exists
-  collabPartners: [
-    { name: "Multi Entity", logo: "/brand/partners/multi-entity.png" },
-    { name: "GAS", logo: "/brand/partners/gas.png" },
-  ],
-  collabText: "Combining JSU's IoT connectivity, system integration and technology capabilities with our partners' expertise to deliver connected fleet solutions.",
+
 };
 
 export const AI = {
   tone: "blue",
-  name: "MinteLix",
-  logo: "/brand/mintelix.png",
+  name: "AI Automation",
+  icon: BrainCircuit,
   badges: ["AI & Automation", "Custom Software"],
   tagline: "Turn Information into Action.",
   headline: "AI-powered automation and custom software solutions to simplify processes, improve efficiency, and enable better decisions.",
@@ -275,8 +269,8 @@ export const AI = {
   idealIcon: Users,
   topic: "AI Automation",
   hub: {
-    center: "MinteLix",
-    logo: "/brand/mintelix.png",
+    center: "AI Automation",
+    icon: BrainCircuit,
     nodes: [
       { icon: FileText, label: "Invoices & Purchase Orders" },
       { icon: FileCheck, label: "Contracts & Forms" },
@@ -448,7 +442,6 @@ export const SOLUTION_PAGES = {
     hub: FLEET.hub, hubTone: "blue",
     capabilities: FLEET.features,
     ideal: ["Public transportation", "Logistics", "Mining", "Construction", "Government fleets", "Enterprise mobility"],
-    collab: { title: FLEET.collabTitle, partners: FLEET.collabPartners, text: FLEET.collabText },
   },
   ai: {
     id: "ai", icon: BrainCircuit, theme: "emerald", title: "AI & Automation",
@@ -493,7 +486,11 @@ export const DELIVERY_STEPS = [
   ["Long-term partnership", "We keep monitoring, supporting and optimizing as you grow."],
 ];
 
-export const faqFor = (title) => [
+export const faqFor = (title) => title === "Fleet Intelligence" ? [
+  ["Can Fleet Intelligence work with our existing systems?", "Yes. Fleet Intelligence is delivered by JSU as Principal, as one end-to-end Telematics Solution. It is designed to connect with your existing platforms and business systems, so you have one accountable team, not multiple vendors."],
+  ["What support do you provide?", "Enterprise deployment and technical support, delivered directly by JSU as Principal, end-to-end. One team builds, delivers, and supports your solution, to keep performance and uptime high."],
+  ["How do we get started?", "Schedule a consultation. We assess your fleet needs, design the right Telematics Solution, then implement and support it end-to-end, as your Principal."],
+] : [
   [`Can ${title} work with our existing systems?`, "Yes. JSU acts as the system integrator, connecting the solution with your existing platforms and business systems, including third-party systems."],
   ["What support do you provide?", "Enterprise deployment and technical support, with dedicated 1st level support from JSU to help keep performance and customer satisfaction high."],
   ["How do we get started?", "Schedule a consultation. We discuss your needs, design the right solution, then implement it and stay with you as a long-term partner."],
@@ -557,20 +554,20 @@ export const STACK = {
   text: "Each solution stands on its own, and together they form one end-to-end flow of data.",
   layers: [
     { id: "devices", icon: Smartphone, tone: "slate", title: "Smart Devices", tag: "At the edge", text: "EDC and soundbox terminals, GPS trackers, AI dashcams, IoT gateways and sensors collect the data.", to: "/solutions/devices" },
-    { id: "iot", icon: Radio, tone: "blue", title: "IoT Connectivity", tag: "Always connected", text: "Multi-network M2M SIMs with usage monitoring carry it securely: ED&T Connect for payments, N-Link for operations.", to: "/solutions/iot" },
-    { id: "platform", icon: Layers, tone: "green", title: "Platforms", tag: "Intelligence", text: "Fleet BI and MinteLix turn raw signals and documents into dashboards, workflows and insights.", to: "/solutions/fleet" },
+    { id: "iot", icon: Radio, tone: "blue", title: "IoT Connectivity", tag: "Always connected", text: "Multi-network M2M SIMs with usage monitoring keep payments and field operations securely connected.", to: "/solutions/iot" },
+    { id: "platform", icon: Layers, tone: "green", title: "Fleet Intelligence", tag: "Intelligence", text: "Intelligence platforms with live tracking turn vehicle signals into dashboards, alerts and insights for smarter fleet decisions.", to: "/solutions/fleet" },
     { id: "outcome", icon: Target, tone: "navy", title: "Business outcomes", tag: "Impact", text: "Real-time visibility and control, higher efficiency and better decisions.", to: "/solutions/ai" },
   ],
 };
 
 export const COMPARE = {
-  eyebrow: "COMPARE SOLUTIONS",
+  eyebrow: "COMPLETE SOLUTIONS",
   title: "Find the right starting point",
   columns: ["Solution", "What it does", "Delivered with", "Typical users"],
   rows: [
-    { id: "iot", title: "IoT Connectivity", does: "Reliable M2M connectivity for payment terminals and operational devices.", with: "ED&T Connect · N-Link · in collaboration with NOVA", users: "Banks, merchants, fleet operators, utilities" },
-    { id: "fleet", title: "Fleet Intelligence", does: "Real-time visibility, monitoring and analytics for fleet operations.", with: "Fleet BI · with Multi Entity & GAS", users: "Transportation, logistics, mining, government fleets" },
-    { id: "ai", title: "AI & Automation", does: "Document intelligence, workflow automation and custom software.", with: "MinteLix", users: "Finance, insurance, banking, manufacturing" },
+    { id: "iot", title: "IoT Connectivity", does: "Reliable M2M connectivity for payment terminals and operational devices.", with: "Multi-network M2M SIMs, usage monitoring and secure connectivity", users: "Banks, merchants, fleet operators, utilities" },
+    { id: "fleet", title: "Fleet Intelligence", does: "Real-time visibility, monitoring and analytics for fleet operations.", with: "GPS tracking, video telematics, fleet analytics and system integration", users: "Transportation, logistics, mining, government fleets" },
+    { id: "ai", title: "AI & Automation", does: "Document intelligence, workflow automation and custom software.", with: "AI automation, document processing and custom software", users: "Finance, insurance, banking, manufacturing" },
     { id: "devices", title: "Smart Devices", does: "Payment, telematics and industrial hardware, integrated with the stack.", with: "EDC, GPS, dashcam, gateway and sensors", users: "Retail, fleets, industrial and energy sites" },
   ],
 };
@@ -578,6 +575,7 @@ export const COMPARE = {
 /* ───────── Photos / product shots (public/brand/visuals) ─────────
    Cropped from the client's approved design mockups; swap for original photography when available. */
 export const PHOTOS = {
+  aiPartner: { src: "/brand/visuals/ai-automation-partner.jpg", w: 1280, h: 720, alt: "JSU partner cases in AI quality inspection, smart material counting and workforce operational intelligence", caption: "Computer Vision & AI: quality inspection, material flow and workforce intelligence" },
   dashboard: { src: "/brand/visuals/hero-dashboard.jpg", w: 635, h: 455, alt: "JSU platform dashboard showing SIM cards, transactions and fleet status", caption: "One dashboard for devices, data and fleets" },
   simRouter: { src: "/brand/visuals/m2m-sim-router.jpg", w: 1200, h: 895, alt: "Multi-network M2M SIM cards and an industrial IoT router", caption: "M2M SIMs and IoT routers" },
   payment: { src: "/brand/visuals/pos-soundbox.jpg", w: 1200, h: 895, alt: "Smart POS terminal and payment soundbox", caption: "POS terminals and soundbox" },
@@ -594,7 +592,7 @@ export const SOLUTION_PHOTOS = {
   edt: ["payment", "simRouter"],
   nlink: ["simRouter", "fleetSpklu"],
   fleet: ["fleetProduct", "fleetSpklu"],
-  ai: ["dashboard"],
+  ai: ["aiPartner"],
   devices: ["devicesBanner"],
   iot: ["simRouter", "payment", "fleetSpklu"],
 };
