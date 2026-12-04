@@ -1,4 +1,6 @@
 import IotExperience from "./IotExperience";
+import FleetExperience from "./FleetExperience";
+import IntegrationArchitecture from "./IntegrationArchitecture";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import {
@@ -38,9 +40,11 @@ export default function SolutionPage({ id }) {
   const Icon = page.icon;
   const consult = (source = page.title, topic = page.topic) => openForm("consultation", { topics: [topic], source: `${source} (page)` });
   if (id === "iot") return <div className="jsu-iot-page"><div className="jsu-shell"><nav className="jsu-sp-crumbs" aria-label="Breadcrumb"><Link to="/solutions">Solutions</Link><span aria-hidden="true">/</span><span>IoT Connectivity</span></nav><h1>IoT Connectivity</h1></div><IotExperience fullPage onConsult={() => consult()} /></div>;
+  if (id === "fleet") return <div className="jsu-fleet-page"><div className="jsu-shell"><nav className="jsu-sp-crumbs" aria-label="Breadcrumb"><Link to="/solutions">Solutions</Link><span aria-hidden="true">/</span><span>Fleet Intelligence</span></nav><h1>Fleet Intelligence</h1></div><FleetExperience fullPage onConsult={() => consult()} /></div>;
   const nav = [
     page.groups ? ["Devices", "capabilities"] : ["Capabilities", "capabilities"],
     ...(page.collab ? [["Partners", "collaboration"]] : []),
+    ...(id === "ai" ? [["Integration Architecture", "integration"]] : []),
     ["Ideal for", "ideal"], ["How we deliver", "process"], ["FAQ", "faq"],
   ];
   const others = SOLUTION_ORDER.filter((k) => k !== id).map((k) => SOLUTION_PAGES[k]);
@@ -152,6 +156,8 @@ export default function SolutionPage({ id }) {
           </div>
         </section>
       )}
+
+      {id === "ai" && <section className="jsu-sp-section" id="integration"><div className="jsu-shell"><IntegrationArchitecture /></div></section>}
 
       {/* ─── Ideal for ─── */}
       <section className="jsu-sp-section jsu-sp-soft" id="ideal">

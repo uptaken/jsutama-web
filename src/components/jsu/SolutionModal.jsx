@@ -1,6 +1,8 @@
 import { forwardRef, useState } from "react";
 import { Link } from "react-router-dom";
 import IotExperience from "./IotExperience";
+import FleetExperience from "./FleetExperience";
+import IntegrationArchitecture, { AutomationFlow } from "./IntegrationArchitecture";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import {
@@ -20,6 +22,7 @@ export function Logo({ src, name, className = "" }) {
 /* Hub-and-spoke diagram: logo in the middle, capabilities around it. */
 export function Hub({ hub, tone }) {
   const n = hub.nodes.length;
+  const CenterIcon = hub.icon;
   const pos = (i) => {
     const angle = (-90 + (i * 360) / n) * (Math.PI / 180);
     return [50 + 38 * Math.cos(angle), 50 + 38 * Math.sin(angle)];
@@ -43,7 +46,7 @@ export function Hub({ hub, tone }) {
           </div>
         );
       })}
-      <div className="jsu-hub-center"><Logo src={hub.logo} name={hub.center} /></div>
+      <div className="jsu-hub-center">{CenterIcon ? <span className="jsu-hub-symbol"><CenterIcon size={36} strokeWidth={1.5}/><b>{hub.center}</b></span> : <Logo src={hub.logo} name={hub.center} />}</div>
     </div>
   );
 }
@@ -68,9 +71,11 @@ function Features({ title = "Key Features", items, ideal }) {
 export function Photo({ id, className = "" }) {
   const p = PHOTOS[id];
   if (!p) return null;
+  const Frame = id === "aiPartner" ? "a" : "div";
+  const imageLink = id === "aiPartner" ? { href: p.src, target: "_blank", rel: "noopener noreferrer", "aria-label": "Open full-size AI & Automation case image" } : {};
   return (
-    <figure className={`jsu-photo ${className}`} style={{ "--ar": p.w / p.h, "--nat": `${p.w}px` }}>
-      <div className="jsu-photo-frame"><img src={p.src} width={p.w} height={p.h} alt={p.alt} decoding="async" style={{ maxWidth: p.w }} /></div>
+    <figure className={`jsu-photo ${id === "aiPartner" ? "is-ai-case" : ""} ${className}`} style={{ "--ar": p.w / p.h, "--nat": `${p.w}px` }}>
+      <Frame className="jsu-photo-frame" {...imageLink}><img src={p.src} width={p.w} height={p.h} alt={p.alt} decoding="async" style={{ maxWidth: p.w }} /></Frame>
       {p.caption && <figcaption>{p.caption}</figcaption>}
     </figure>
   );
@@ -88,10 +93,11 @@ function PhotoRow({ ids }) {
 
 /* Product / solution detail with copy on the left and the diagram on the right. */
 function Detail({ product, badge, tone, cta, onConsult, photos }) {
+  const ProductIcon = product.icon;
   return (
     <div className={`jsu-detail tone-${tone}`}>
       <div className="jsu-detail-copy">
-        <Logo className="jsu-detail-logo" src={product.logo} name={product.name} />
+        {ProductIcon ? <div className="jsu-solution-identity"><ProductIcon size={36}/><h2>{product.name}</h2></div> : <Logo className="jsu-detail-logo" src={product.logo} name={product.name} />}
         <div className="jsu-badges">
           {(badge || []).map((b) => <span className="jsu-badge" key={b}>{b}</span>)}
         </div>
@@ -99,10 +105,11 @@ function Detail({ product, badge, tone, cta, onConsult, photos }) {
         <p className="jsu-headline">{product.headline}</p>
         <Features title={product.featuresTitle} items={product.features} ideal={product.ideal} />
       </div>
-      <Hub hub={product.hub} tone={tone} />
+      {product === AI ? <AutomationFlow /> : <Hub hub={product.hub} tone={tone} />}
 
       <div className="jsu-detail-lower">
         <PhotoRow ids={photos} />
+        {product === AI && <IntegrationArchitecture />}
 
         {product.collabPartners && (
           <section className="jsu-collab" aria-label={product.collabTitle}>
@@ -206,7 +213,7 @@ const SolutionBody = forwardRef(function SolutionBody({ solution, onClose, onCon
 
   let body = null;
   if (solution === "iot") body = <IotExperience onConsult={() => consult("IoT Connectivity", "IoT Connectivity")} />;
-  else if (solution === "fleet") body = <Detail photos={SOLUTION_PHOTOS.fleet} product={FLEET} badge={[FLEET.badge]} tone={FLEET.tone} onConsult={() => consult(FLEET.topic, "Fleet Intelligence")} cta="Schedule a Consultation" />;
+  else if (solution === "fleet") body = <FleetExperience onConsult={() => consult(FLEET.topic, "Fleet Intelligence")} />;
   else if (solution === "ai") body = <Detail photos={SOLUTION_PHOTOS.ai} product={AI} badge={AI.badges} tone={AI.tone} onConsult={() => consult(AI.topic, "AI & Automation")} cta={AI.ctaLabel} />;
   else if (solution === "devices") body = <DevicesDetail onConsult={() => consult(DEVICES.topic, "Smart Devices")} />;
 

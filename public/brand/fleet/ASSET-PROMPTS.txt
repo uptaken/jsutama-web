@@ -1,0 +1,14 @@
+Fleet monitoring replacement assets
+Generation method: built-in image_gen, December 3, 2026.
+These images are illustrative, not records of an actual field test.
+Generated PNG originals remain in the Codex generated_images directory.
+Project files use WebP at quality 92 with no resizing; 1672 x 941 pixels each.
+The route map is a project-authored SVG diagram, not real location or fleet data.
+
+File: driver-monitoring-hd.webp
+Final prompt:
+Photorealistic editorial illustration for a professional fleet telematics website, crisp high-resolution 2048x1152 landscape 16:9 composition. Interior passenger-side dashboard camera view of a Southeast Asian adult male mining haul-truck driver in a yellow safety helmet, orange reflective vest and correctly fastened seatbelt. Driver looks attentively forward at road, both hands naturally on steering wheel, visible from upper torso up, face large and sharply focused. Daylight through side window, realistic mining truck cabin, restrained natural gray/navy palette. Clear facial details and cab surfaces, no depth-of-field blur on driver. No logos, brand names, text, captions, graphic UI, bounding boxes or watermarks. This is a representative new illustration, not evidence of an actual field test.
+
+File: road-recording-hd.webp
+Final prompt:
+Photorealistic editorial illustration for a professional fleet telematics website, crisp high-resolution 2048x1152 landscape 16:9 composition. Forward-facing dashcam perspective from a mining vehicle on a wide dry gravel haul road inside an open-pit mine, one large yellow mining haul truck in front at safe following distance, terraced rock embankments to the sides, clear daylight, crisp details of the truck, tire tracks and rock layers. Truck near center with room around it, realistic industrial scene, natural earthy colors. No dramatic dust clouds, no motion blur, no tiny unreadable details. No visible vehicle logos, brands, text, captions, graphic UI or watermarks. This is a representative new illustration, not evidence of an actual field test.

@@ -13,10 +13,10 @@ import "./jsu.css";
 
 const NAV = [
   { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
   { label: "Solutions", to: "/solutions" },
   { label: "Our Approach", to: "/about", hash: "#approach" },
   { label: "Insights", to: "/blog" },
-  { label: "About Us", to: "/about" },
 ];
 
 /**
@@ -129,7 +129,9 @@ export default function JsuLayout({ children }) {
             <h2>Let’s Keep <em>Impacting Possibilities.</em></h2>
             <p>Connect with JSU and start your transformation journey today.</p>
           </div>
-          <div className="jsu-contact-actions"><Btn variant="green" onClick={() => openForm("consultation", { source: "Contact" })}>Let’s Talk</Btn><div>{CONTACT.business.map((number) => <a key={number} href={telLink(number)}>{number}</a>)}</div></div>
+          <div className="jsu-contact-actions">
+            <Btn variant="green" onClick={() => openForm("consultation", { source: "Contact" })}>Schedule a Consultation</Btn>
+          </div>
         </div>
       </section>
 
