@@ -1,0 +1,32 @@
+/* Shared by the React route and the standalone hosting error page. */
+.jsu-not-found{--error-navy:#09185c;--error-blue:#064bd8;--error-green:#31994d;--error-muted:#5b6785;box-sizing:border-box;background:#f8faff;color:var(--error-navy);font-family:'Plus Jakarta Sans',Arial,sans-serif;min-height:calc(100svh - 84px);display:grid;align-items:center;padding:72px 0}
+.jsu-not-found *{box-sizing:border-box}
+.jsu-not-found-inner{width:min(1240px,92%);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+.jsu-not-found .jsu-error-label{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--error-blue)}
+.jsu-error-label::before{content:'';width:24px;height:3px;background:var(--error-green)}
+.jsu-not-found .jsu-error-copy h1{margin:0 0 20px;font-size:clamp(38px,4.4vw,62px);line-height:1.1;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+.jsu-not-found .jsu-error-description{max-width:430px;margin:0;color:var(--error-muted);font-size:16px;line-height:1.8}
+.jsu-error-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.jsu-not-found .jsu-error-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;padding:0 24px;border:1px solid var(--error-blue);border-radius:12px;text-decoration:none;font-size:14px;line-height:1.4;font-weight:700;color:#fff;background:var(--error-blue);transition:background-color .18s,transform .18s,border-color .18s}
+.jsu-not-found .jsu-error-button-secondary{background:transparent;border-color:#becce6;color:var(--error-navy)}
+.jsu-error-button svg{width:17px;height:17px;flex-shrink:0;transition:transform .18s}
+.jsu-not-found .jsu-error-button:hover{background:#0540b8;transform:translateY(-2px)}
+.jsu-not-found .jsu-error-button-secondary:hover{background:#edf4ff;border-color:var(--error-blue)}
+.jsu-not-found .jsu-error-button:hover svg{transform:translateX(3px)}
+.jsu-not-found .jsu-error-button:active{transform:translateY(0)}
+.jsu-not-found a:focus-visible,.jsu-error-document a:focus-visible{outline:3px solid var(--error-blue,#064bd8);outline-offset:5px}
+.jsu-error-visual{display:block;width:100%;height:auto;max-width:600px;justify-self:center}
+.jsu-error-document{margin:0;background:#f8faff;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#09185c;-webkit-font-smoothing:antialiased}
+.jsu-error-document *{box-sizing:border-box}
+.jsu-error-header{height:84px;border-bottom:1px solid #e4e8ee;background:#fff;display:flex;align-items:center}
+.jsu-error-header-inner{width:min(1240px,92%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.jsu-error-header img{display:block;width:auto;height:58px}
+.jsu-error-header span{font-size:12px;color:#5b6785}
+.jsu-error-document .jsu-not-found{min-height:calc(100svh - 148px)}
+.jsu-error-footer{height:64px;display:flex;align-items:center;justify-content:center;padding:16px 4%;border-top:1px solid #e4e8ee;color:#5b6785;font-size:12px;text-align:center}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.jsu-not-found-inner{animation:jsu-error-enter .45s ease-out both}}
+@keyframes jsu-error-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1024px){.jsu-not-found-inner{gap:24px}.jsu-not-found .jsu-error-copy h1{font-size:44px}.jsu-error-actions{gap:10px}.jsu-not-found .jsu-error-button{padding-inline:20px}}
+@media(max-width:760px){.jsu-not-found{padding:48px 0;min-height:calc(100svh - 76px)}.jsu-not-found-inner{grid-template-columns:1fr;gap:24px}.jsu-error-copy{max-width:520px}.jsu-not-found .jsu-error-copy h1{font-size:clamp(36px,7vw,46px)}.jsu-error-visual{max-width:380px}.jsu-error-header{height:76px}.jsu-error-header img{height:48px}.jsu-error-header span{display:none}.jsu-error-document .jsu-not-found{min-height:calc(100svh - 140px)}}
+@media(max-width:480px){.jsu-not-found{padding:36px 0 28px}.jsu-not-found-inner{width:88%;gap:20px}.jsu-not-found .jsu-error-label{margin-bottom:14px;font-size:11px}.jsu-not-found .jsu-error-copy h1{margin-bottom:16px}.jsu-not-found .jsu-error-description{font-size:15px;line-height:1.75}.jsu-error-actions{margin-top:24px;flex-direction:column}.jsu-not-found .jsu-error-button{width:100%}.jsu-error-visual{max-width:300px}}
+@media(prefers-reduced-motion:reduce){.jsu-not-found-inner,.jsu-error-button,.jsu-error-button svg{animation:none!important;transition:none!important}}
