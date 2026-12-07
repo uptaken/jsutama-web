@@ -30,7 +30,7 @@ export function CompanyProfile() {
       <div className="jsu-shell jsu-x-profile-grid">
         <div className="jsu-profile-intro">
           <Head eyebrow={COMPANY_PROFILE.eyebrow} title={COMPANY_PROFILE.title} text="The essentials about who we are, what we do and how to reach us." />
-          <img src="/brand/jsu-hero.jpg" alt="JSU solutions connecting IoT devices, fleet intelligence, AI automation and payment operations" width="1470" height="730" loading="lazy" />
+          <img src="/brand/jsu-hero.webp" alt="JSU solutions connecting IoT devices, fleet intelligence, AI automation and payment operations" width="1470" height="730" loading="lazy" />
         </div>
         <Bezel>
           <dl className="jsu-x-dl">

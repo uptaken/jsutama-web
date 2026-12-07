@@ -1,5 +1,6 @@
 // JSON-LD helpers. Only facts that already appear on the site are used (no invented ratings, dates or social links).
-const origin = () => (import.meta.env.VITE_SITE_URL || (typeof window !== "undefined" ? window.location.origin : "")).replace(/\/$/, "");
+import { SITE_URL } from "./site";
+const origin = () => SITE_URL;
 
 export const organizationLd = () => ({
   "@context": "https://schema.org",

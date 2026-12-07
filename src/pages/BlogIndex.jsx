@@ -1,3 +1,4 @@
+import { PAGE_META } from "@/lib/site";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, absUploadUrl } from "@/lib/api";
@@ -21,8 +22,7 @@ export default function BlogIndex() {
   return (
     <>
       <SEO
-        title="All Articles – JSU Insights"
-        description="Insights from Jakarta Soerja Utama on IoT, fleet intelligence, AI automation, and custom software."
+        {...PAGE_META["/blog"]}
         path="/blog"
         image={c?.seo?.og_image_url}
       />

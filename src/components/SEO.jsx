@@ -1,6 +1,6 @@
-import React from "react";
 import { Helmet } from "react-helmet-async";
 import { absUploadUrl } from "@/lib/api";
+import { SITE_URL, DEFAULT_SHARE_IMAGE } from "@/lib/site";
 
 /**
  * Per-page <head> manager: title, meta description, canonical, OG, Twitter,
@@ -15,12 +15,12 @@ import { absUploadUrl } from "@/lib/api";
  *   - jsonLd: object or array of JSON-LD blocks to inject
  *   - noindex: if true, instructs robots not to index this page
  *
- * VITE_SITE_URL (e.g. https://jsutama.com) pins the canonical origin; it falls back to the current origin.
+ * SITE_URL pins the canonical origin for both the build and client rendering.
  */
 export default function SEO({ title, description, path = "/", image, type = "website", jsonLd, noindex = false }) {
-  const siteUrl = (import.meta.env.VITE_SITE_URL || (typeof window !== "undefined" ? window.location.origin : "")).replace(/\/$/, "");
+  const siteUrl = SITE_URL;
   const url = `${siteUrl}${path}`;
-  const ogImage = image ? absUploadUrl(image) : "";
+  const ogImage = image ? absUploadUrl(image) : `${siteUrl}${DEFAULT_SHARE_IMAGE}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   return (
     <Helmet>
