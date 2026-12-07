@@ -23,7 +23,7 @@ export const CONTACT = {
 export const HERO = {
   titleLines: ["Connecting", "Technology.", "Creating"],
   accent: "Impact.",
-  lead: "We empower enterprises through IoT Connectivity, Smart Devices, Fleet Intelligence, AI Automation, and Digital Solutions to drive sustainable growth and lasting impact.",
+  lead: "We help businesses in Indonesia connect devices, manage fleets and automate operations through integrated IoT connectivity, smart devices, AI and digital solutions.",
 };
 
 export const TRUST = [

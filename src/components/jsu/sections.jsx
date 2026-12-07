@@ -23,7 +23,7 @@ export function HeroSection() {
           </div>
         </div>
         <div className="jsu-hero-visual">
-          <img src="/brand/jsu-hero.jpg" width="1470" height="730" alt="JSU platform dashboard connecting IoT connectivity, AI automation, payment integration, fleet intelligence and real-time monitoring" fetchPriority="high" />
+          <img src="/brand/jsu-hero.webp" width="1470" height="730" alt="JSU platform dashboard connecting IoT connectivity, AI automation, payment integration, fleet intelligence and real-time monitoring" fetchPriority="high" />
         </div>
       </div>
     </section>

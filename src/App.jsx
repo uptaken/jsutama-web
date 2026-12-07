@@ -2,6 +2,8 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "sonner";
+import SEO from "@/components/SEO";
+import NotFound from "@/pages/NotFound";
 import Landing from "@/pages/Landing";
 import About from "@/pages/About";
 import Solutions from "@/pages/Solutions";
@@ -28,9 +30,10 @@ export default function App() {
               <Route path="/solutions/:id" element={<SolutionDetail />} />
               <Route path="/blog" element={<BlogIndex />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="*" element={<NotFound />} />
             </Route>
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/login" element={<><SEO title="JSU Admin" path="/admin/login" noindex /><AdminLogin /></>} />
+            <Route path="/admin" element={<><SEO title="JSU Admin" path="/admin" noindex /><AdminDashboard /></>} />
           </Routes>
           </Suspense>
         </BrowserRouter>
