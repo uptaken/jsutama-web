@@ -39,3 +39,14 @@ The build creates entry HTML with page-specific title, description, canonical an
 After deployment, verify `/about`, `/solutions`, `/solutions/fleet`, the other solution pages and `/blog` return 200 when opened directly and refreshed. Verify a nonexistent URL returns 404, `www` redirects to the primary domain, and `/sitemap.xml` serves XML. Submit `https://jsutama.com/sitemap.xml` in Google Search Console and inspect the important page URLs.
 
 The sitemap covers static public pages. API-backed article URLs need to be added when articles are published; do not list unpublished posts or admin URLs. The current client-rendered blog route marks missing articles `noindex`; returning an HTTP 404 for missing API-backed articles requires hosting/backend integration.
+
+### Hosting package and deployment verification
+
+- Set the production `VITE_BACKEND_URL` in `.env.production` (or the command environment) using `.env.example`. For the current website, use `VITE_BACKEND_URL=https://jsutama.com/api/public/index.php npm run package:hosting`. Packaging rejects an empty API base because the live server does not expose the default `/api/blog` route.
+- `npm run package:hosting` builds `artifacts/jsutama-hosting.tar.gz`. Extract the archive contents into the website document root. This includes the hidden `.htaccess`; copying `web/*` can omit that file. Back up the existing host configuration and preserve its PHP API/upload directories.
+- `npm run seo:check` checks the production site's raw metadata, structured data, canonical URLs, sitemap, redirects, missing-page HTTP status and share image. It exits with a failure code if hosting still sends the homepage for missing URLs, adds directory slashes to canonical URLs, or leaves `www` accessible without a redirect.
+- `npm run seo:check -- http://127.0.0.1:8097` checks a local Apache build. Production domain/HTTPS redirects are skipped for local or staging origins; check those against the public site after deployment.
+
+If the archive has been deployed but routing checks still fail, confirm that Apache/LiteSpeed reads the root `.htaccess` and that a proxy/Nginx layer does not rewrite every missing file to `/index.html` before Apache handles it. In cPanel File Manager, enable **Show Hidden Files** to inspect `.htaccess`. The correct result is a 200 at each canonical URL without an added slash, a permanent redirect from `www`/HTTP and noncanonical index URLs, and a genuine 404 with the branded error page for unknown URLs and missing assets. API paths under `/api/` retain their existing backend routing.
+
+Structured data is included in the initial public-page HTML, then managed by React after startup. Blog article data uses the canonical domain and the JSU publisher identity. The public API currently has no published articles; the static sitemap remains limited to the eight public pages until article publishing is connected to sitemap generation.

@@ -32,3 +32,6 @@ web/
 
 # Generated local email previews
 /emails/preview/
+
+# Generated hosting archive
+/artifacts/

@@ -4,6 +4,8 @@ import DOMPurify from "dompurify";
 import { api, absUploadUrl } from "@/lib/api";
 import { useContent } from "@/lib/useContent";
 import SEO from "@/components/SEO";
+import { blogPostingLd, breadcrumbLd } from "@/lib/schema";
+import { PAGE_META } from "@/lib/site";
 
 // Allow common formatting tags + safe attributes; strip all scripts / event handlers.
 const SANITIZE_CFG = {
@@ -15,13 +17,19 @@ const SANITIZE_CFG = {
 export default function BlogPost() {
   const { slug } = useParams();
   const c = useContent();
-  const [post, setPost] = useState(null);
-  const [notFound, setNotFound] = useState(false);
+  const [result, setResult] = useState({ slug: null, post: null, notFound: false, error: false });
+  const post = result.slug === slug ? result.post : null;
+  const notFound = result.slug === slug && result.notFound;
+  const unavailable = result.slug === slug && result.error;
 
   useEffect(() => {
-    api.get(`/blog/${slug}`)
-      .then(({ data }) => { setPost(data?.data || null); setNotFound(false); })
-      .catch(() => setNotFound(true));
+    const controller = new AbortController();
+    api.get(`/blog/${encodeURIComponent(slug)}`, { signal: controller.signal })
+      .then(({ data }) => { if (!controller.signal.aborted) setResult({ slug, post: data?.data || null, notFound: !data?.data, error: false }); })
+      .catch((error) => {
+        if (!controller.signal.aborted) setResult({ slug, post: null, notFound: error.response?.status === 404, error: error.response?.status !== 404 });
+      });
+    return () => controller.abort();
   }, [slug]);
 
   const safeHtml = post?.content
@@ -30,30 +38,18 @@ export default function BlogPost() {
 
   return (
     <>
-      {post && (
-        <SEO
-          title={`${post.title} – JSU Insights`}
-          description={post.excerpt || `${post.title} — by ${post.author_name}.`}
-          path={`/blog/${post.slug}`}
-          image={post.featured_image_url || c?.seo?.og_image_url}
-          type="article"
-          jsonLd={{
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: post.title,
-            description: post.excerpt,
-            image: post.featured_image_url ? absUploadUrl(post.featured_image_url) : undefined,
-            datePublished: post.created_at,
-            dateModified: post.updated_at || post.created_at,
-            author: { "@type": "Person", name: post.author_name || "Jakarta Soerja Utama" },
-            articleSection: post.category,
-            mainEntityOfPage: { "@type": "WebPage", "@id": `${window.location.origin}/blog/${post.slug}` },
-          }}
-        />
-      )}
-      {notFound && (
-        <SEO title="Post not found – JSU" description="The article you were looking for couldn't be found." path={`/blog/${slug}`} noindex />
-      )}
+      <SEO
+        title={post ? `${post.title} – JSU Insights` : notFound ? "Post not found – JSU" : "JSU Insights | Jakarta Soerja Utama"}
+        description={post ? post.excerpt || `${post.title} — by ${post.author_name || "Jakarta Soerja Utama"}.` : notFound ? "The article you were looking for couldn't be found." : PAGE_META["/blog"].description}
+        path={`/blog/${post?.slug || slug}`}
+        image={post?.featured_image_url || c?.seo?.og_image_url}
+        type={post ? "article" : "website"}
+        noindex={notFound}
+        jsonLd={post ? [
+          blogPostingLd(post, post.featured_image_url ? absUploadUrl(post.featured_image_url) : undefined),
+          breadcrumbLd([["Home", "/"], ["Insights", "/blog"], [post.title, `/blog/${post.slug}`]]),
+        ] : undefined}
+      />
       <>
       <div className="min-h-[60vh] bg-white pb-20">
         <div className="max-w-[880px] mx-auto px-6 pt-14">
@@ -72,7 +68,15 @@ export default function BlogPost() {
             </>
           )}
 
-          {!notFound && !post && (
+          {unavailable && (
+            <>
+              <h1 className="text-4xl font-extrabold">Article temporarily unavailable</h1>
+              <p className="text-ink-muted mt-3">We couldn’t load this article. Please try again later.</p>
+              <button type="button" className="jsu-btn jsu-btn-outline mt-6" onClick={() => window.location.reload()}>Try again</button>
+            </>
+          )}
+
+          {!notFound && !unavailable && !post && (
             <div
               data-testid="post-loading"
               className="h-80 rounded-lg bg-[#F0F2F8] animate-pulse-skel"
